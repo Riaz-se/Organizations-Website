@@ -1,0 +1,210 @@
+
+{% extends "organization/base.html" %}
+{% load static %}
+
+{% block title %}About Us | Alokito Pombaish Social Organization{% endblock %}
+
+{% block content %}
+
+<!-- About Hero -->
+<section class="about-hero">
+    <div class="container">
+        <div class="about-hero-content">
+
+            <span class="about-label">GET TO KNOW US</span>
+
+            <h1>About our organization</h1>
+
+            <p>Working together for a brighter, more inclusive community.</p>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- About Organization -->
+<section class="about-main-section">
+    <div class="container">
+
+        <div class="about-grid">
+
+            <!-- Left: Organization Story -->
+            <div class="about-story">
+
+                <span class="about-section-label">OUR STORY</span>
+
+                <h2>Driven by care. United by purpose.</h2>
+
+                <!-- Organization Story Paragraph -->
+                <div class="about-description" id="aboutContent">
+
+                    <p id="aboutParagraph">
+                        Alokito Pombaish Social Organization began its journey with an initial discussion on <strong>July 22, 2021</strong>, in our native village, driven by a shared vision of building an enlightened and poverty-free society. The organization officially commenced its journey on <strong>September 3, 2021</strong>, through a logo unveiling ceremony held in Dhanmondi, Dhaka, marking the beginning of its identity and commitment to social welfare. Subsequently, on <strong>November 1, 2021</strong>, the organization's first executive committee was formally announced in Uttara, Dhaka, establishing its organizational foundation. Since its inception, the organization has been dedicated to standing beside underprivileged and vulnerable people in rural communities, addressing their challenges, creating employment opportunities, and supporting students in pursuing education and building successful careers. Through unity, compassion, and collective efforts, we aspire to make a meaningful contribution to building a better, more inclusive, and poverty-free society.
+                    </p>
+
+                </div>
+
+
+                <!-- Translation Buttons -->
+                <div class="about-translate-control">
+
+                    <button
+                        type="button"
+                        id="translateBtn"
+                        class="about-translate-btn"
+                        onclick="translateAbout()">
+
+                        <i class="bi bi-translate"></i>
+                        Translate to Bangla
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="originalBtn"
+                        class="about-translate-btn"
+                        onclick="showOriginal()"
+                        style="display:none;">
+
+                        <i class="bi bi-globe"></i>
+                        Show Original English
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- Right Side: Mission & Vision -->
+            <div class="about-values">
+
+                <!-- Mission Card -->
+                <div class="about-value-card mission-card">
+
+                    <div class="about-value-icon">
+                        <i class="bi bi-bullseye"></i>
+                    </div>
+
+                    <span class="about-section-label">OUR MISSION</span>
+
+                    <h3>Making a Difference Together</h3>
+
+                    <p>
+                        Our mission is to stand beside underprivileged and vulnerable communities by creating meaningful opportunities, supporting education, encouraging employment, and promoting social welfare. We strive to empower individuals and families through unity, compassion, and collective action.
+                    </p>
+
+                </div>
+
+
+                <!-- Vision Card -->
+                <div class="about-value-card vision-card">
+
+                    <div class="about-value-icon">
+                        <i class="bi bi-eye"></i>
+                    </div>
+
+                    <span class="about-section-label">OUR VISION</span>
+
+                    <h3>A Brighter and Poverty-Free Society</h3>
+
+                    <p>
+                        Our vision is to build an enlightened, inclusive, and poverty-free society where every individual has equal opportunities to live with dignity, access quality education, achieve financial independence, and contribute to a better future.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Paragraph-Only Translation Script -->
+<script>
+
+const aboutParagraph = document.getElementById("aboutParagraph");
+
+const translateBtn = document.getElementById("translateBtn");
+
+const originalBtn = document.getElementById("originalBtn");
+
+// Store the original paragraph
+const originalParagraph = aboutParagraph.innerHTML;
+
+// Extract paragraph text
+const originalText = aboutParagraph.innerText;
+
+
+// Translate only the Organization Story paragraph
+async function translateAbout() {
+
+    translateBtn.disabled = true;
+
+    translateBtn.innerHTML =
+        '<i class="bi bi-hourglass-split"></i> Translating...';
+
+    try {
+
+        const apiURL =
+            "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q="
+            + encodeURIComponent(originalText);
+
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("Translation failed");
+        }
+
+        const data = await response.json();
+
+        const translatedText = data[0]
+            .map(item => item[0])
+            .join("");
+
+        // Change only this paragraph
+        aboutParagraph.textContent = translatedText;
+
+        // Update buttons
+        translateBtn.style.display = "none";
+        originalBtn.style.display = "inline-flex";
+
+    }
+
+    catch (error) {
+
+        alert("Translation failed. Please check your internet connection and try again.");
+
+        translateBtn.disabled = false;
+
+        translateBtn.innerHTML =
+            '<i class="bi bi-translate"></i> Translate to Bangla';
+
+    }
+
+}
+
+
+// Restore original English paragraph
+function showOriginal() {
+
+    aboutParagraph.innerHTML = originalParagraph;
+
+    originalBtn.style.display = "none";
+
+    translateBtn.style.display = "inline-flex";
+
+    translateBtn.disabled = false;
+
+    translateBtn.innerHTML =
+        '<i class="bi bi-translate"></i> Translate to Bangla';
+
+}
+
+</script>
+
+{% endblock %}

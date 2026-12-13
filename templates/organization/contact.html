@@ -1,0 +1,147 @@
+
+{% extends "organization/base.html" %}
+{% load static %}
+
+{% block title %}Contact Us | Alokito Pombaish Social Organization{% endblock %}
+
+{% block content %}
+
+<!-- Contact Hero -->
+<section class="page-header contact-header">
+    <div class="container">
+        <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+        <h1>Contact Us</h1>
+        <p>Reach out with a question, idea or opportunity to work together.</p>
+    </div>
+</section>
+
+
+<!-- Contact Section -->
+<section class="section-pad contact-section">
+    <div class="container">
+
+        <div class="row g-5 align-items-start">
+
+            <!-- Left: Contact Information -->
+            <div class="col-lg-5">
+
+                <div class="contact-info-wrapper">
+
+                    <span class="contact-section-label">GET IN TOUCH</span>
+
+                    <h2>Let's Start a Conversation</h2>
+
+                    <p class="contact-intro">
+                        Have a question or want to learn more about our activities?
+                        Feel free to contact us. We would love to hear from you.
+                    </p>
+
+
+                    <!-- Phone -->
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+
+                        <div class="contact-info-content">
+                            <h4>Phone Number</h4>
+
+                            <a href="tel:+8801865363843">
+                                01865-363843
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+
+                        <div class="contact-info-content">
+                            <h4>Email Address</h4>
+
+                            <a href="mailto:info.alokitupombaish@gmail.com">
+                                info.alokitupombaish@gmail.com
+                            </a>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Address -->
+                    <div class="contact-info-card">
+
+                        <div class="contact-info-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+
+                        <div class="contact-info-content">
+                            <h4>Our Address</h4>
+
+                            <p>
+                                Pombaish, Adda Bazar, Barura, Cumilla-3560
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- End Left Column -->
+
+
+            <!-- Right: Contact Form -->
+            <div class="col-lg-7">
+
+                <div class="contact-form-wrapper">
+
+                    <div class="contact-form-heading">
+
+                        <span class="contact-section-label">
+                            SEND US A MESSAGE
+                        </span>
+
+                        <h2>We’re Here to Help</h2>
+
+                        <p>
+                            Fill out the form below and we will get back to you.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Contact Form -->
+                    <form method="post" class="form-panel">
+
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <button
+                            class="btn btn-dark btn-lg contact-submit-btn"
+                            type="submit">
+
+                            Send Message
+                            <i class="bi bi-arrow-right ms-2"></i>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+            <!-- End Right Column -->
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "organization/base.html" %}
+{% load static %}
+{% block title %}Home | Alokito Pombaish Social Organization{% endblock %}
+{% block content %}
+
+<section class="hero-section hero-full">
+
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content">
+        <div class="hero-text">
+
+            <span class="hero-label">
+                COMMUNITY · COMPASSION · CHANGE
+            </span>
+
+            <h1>
+                Together We Can
+                <span>Change Lives.</span>
+            </h1>
+
+            <p>
+                Empowering communities, supporting people
+                and creating a brighter future through
+                compassion, unity and meaningful action.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{% url 'about' %}" class="btn btn-accent btn-lg">
+                    Discover Our Work
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+                <a href="{% url 'donate' %}" class="btn hero-outline-btn btn-lg">
+                    Support Our Mission
+                </a>
+
+            </div>
+
+            <div class="hero-bottom-note">
+                <i class="bi bi-heart-fill"></i>
+                <span>Building a better tomorrow, together.</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-scroll">
+        <span>SCROLL TO EXPLORE</span>
+        <i class="bi bi-arrow-down"></i>
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "organization/base.html" %}
+{% block title %}{{ post.title }}{% endblock %}
+{% block content %}<section class="section-pad"><div class="container content-narrow">{% if post.image %}<img class="detail-image mb-4" src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}<span class="eyebrow">{{ post.published_at|date:"d M Y" }}</span><h1 class="mt-2">{{ post.title }}</h1><p class="lead">{{ post.summary }}</p><div class="article-body">{{ post.body|linebreaks }}</div><a href="{% url 'news' %}" class="text-link">← Back to news</a></div></section>{% endblock %}

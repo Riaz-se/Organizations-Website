@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{{ title }} | Alokito Pombaish Admin{% endblock %}
+{% block branding %}
+<div id="site-name" class="apso-admin-brand">
+  <img src="{% static 'images/logo.webp' %}" alt="Alokito Pombaish logo">
+  <div><strong>Alokito Pombaish</strong><span>Social Organization · Control Panel</span></div>
+</div>
+{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/custom_admin.css' %}">{% endblock %}
+{% block nav-global %}{% endblock %}

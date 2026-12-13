@@ -1,0 +1,100 @@
+
+{% extends "organization/base.html" %}
+
+{% block title %}{{ project.title }} | Our Projects{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">OUR INITIATIVES</span>
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.summary }}</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-8">
+
+                {% if project.image %}
+                    <img
+                        src="{{ project.image.url }}"
+                        alt="{{ project.title }}"
+                        class="project-detail-image"
+                    >
+                {% else %}
+                    <div class="image-placeholder project-detail-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                {% endif %}
+
+                <div class="mt-4">
+                    <h2 class="mb-3">About This Project</h2>
+
+                    <div class="project-description">
+                        {{ project.description|linebreaks }}
+                    </div>
+                </div>
+
+                <a href="{% url 'projects' %}" class="text-link mt-4 d-inline-block">
+                    <i class="bi bi-arrow-left"></i>
+                    Back to All Projects
+                </a>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="content-card p-4">
+
+                    <h4 class="mb-4">Project Information</h4>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Project Status</small>
+                        <div class="mt-1">
+                            <span class="status-pill">
+                                {{ project.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="mb-3">
+                        <small class="text-muted">Start Date</small>
+                        <h6 class="mt-1">
+                            {% if project.start_date %}
+                                {{ project.start_date|date:"d F Y" }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </h6>
+                    </div>
+
+                    <hr>
+
+                    <div>
+                        <small class="text-muted">End Date</small>
+                        <h6 class="mt-1">
+                            {% if project.end_date %}
+                                {{ project.end_date|date:"d F Y" }}
+                            {% else %}
+                                Not specified
+                            {% endif %}
+                        </h6>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
