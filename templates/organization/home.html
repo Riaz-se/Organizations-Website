@@ -1,13 +1,51 @@
 {% extends "organization/base.html" %}
 {% load static %}
+
 {% block title %}Home | Alokito Pombaish Social Organization{% endblock %}
+
 {% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<!-- ================= HERO SECTION ================= -->
 
 <section class="hero-section hero-full">
 
+    <!-- HERO IMAGE SLIDER -->
+    <div class="hero-slides">
+
+        {% for slide in hero_slides %}
+
+        <div class="hero-slide {% if forloop.first %}active{% endif %}">
+
+            <img
+                src="{{ slide.image.url }}"
+                alt="{{ slide.title|default:'Organization Hero Image' }}"
+                {% if forloop.first %}
+                    fetchpriority="high"
+                {% else %}
+                    loading="lazy"
+                {% endif %}
+            >
+
+        </div>
+
+        {% empty %}
+
+        <div class="hero-slide hero-slide-fallback active"></div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- DARK OVERLAY -->
     <div class="hero-overlay"></div>
 
+
+    <!-- HERO CONTENT -->
     <div class="container hero-content">
+
         <div class="hero-text">
 
             <span class="hero-label">
@@ -15,7 +53,7 @@
             </span>
 
             <h1>
-                Together We Can
+                <span class="hero-heading-first">Together We Can</span>
                 <span>Change Lives.</span>
             </h1>
 
@@ -27,7 +65,7 @@
 
             <div class="hero-actions">
 
-                <a href="{% url 'about' %}" class="btn btn-accent btn-lg">
+                <a href="{% url 'activities' %}" class="btn btn-accent btn-lg">
                     Discover Our Work
                     <i class="bi bi-arrow-up-right"></i>
                 </a>
@@ -44,12 +82,323 @@
             </div>
 
         </div>
+
     </div>
 
+
+    <!-- SCROLL INDICATOR -->
     <div class="hero-scroll">
         <span>SCROLL TO EXPLORE</span>
         <i class="bi bi-arrow-down"></i>
     </div>
 
+
+    <!-- SLIDER CONTROLS -->
+    {% if hero_slides|length > 1 %}
+
+    <div class="hero-slider-controls">
+
+        <button type="button"
+                class="hero-slider-btn hero-prev"
+                aria-label="Previous slide">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <div class="hero-slider-dots">
+
+            {% for slide in hero_slides %}
+
+            <button
+                type="button"
+                class="hero-slider-dot {% if forloop.first %}active{% endif %}"
+                data-slide="{{ forloop.counter0 }}"
+                aria-label="Go to slide {{ forloop.counter }}"
+            ></button>
+
+            {% endfor %}
+
+        </div>
+
+        <button type="button"
+                class="hero-slider-btn hero-next"
+                aria-label="Next slide">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+    </div>
+
+    {% endif %}
+
 </section>
+
+
+<!-- ================= OUR CORE VALUES ================= -->
+
+<section class="section-pad section-tint" id="core-values">
+    <div class="container">
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">WHAT DRIVES US</span>
+                <h2>Our Core Values</h2>
+                <p>
+                    The principles that guide our commitment
+                    to people, communities and positive change.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Compassion -->
+            <div class="col-md-6 col-lg-4">
+                <article class="home-focus-card h-100">
+
+                    <div class="focus-icon">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+
+                    <h3>Compassion</h3>
+
+                    <p>
+                        We believe in treating every individual with kindness,
+                        empathy, and respect. We stand beside those in need,
+                        understand their challenges, and extend a helping hand
+                        to bring hope and dignity to their lives.
+                    </p>
+
+                </article>
+            </div>
+
+            <!-- Unity -->
+            <div class="col-md-6 col-lg-4">
+                <article class="home-focus-card h-100">
+
+                    <div class="focus-icon">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <h3>Unity</h3>
+
+                    <p>
+                        We believe that together we can achieve what
+                        individuals cannot accomplish alone. Through
+                        teamwork, mutual respect, and shared responsibility,
+                        we bring people together to build a stronger
+                        and more caring community.
+                    </p>
+
+                </article>
+            </div>
+
+            <!-- Positive Change -->
+            <div class="col-md-6 col-lg-4">
+                <article class="home-focus-card h-100">
+
+                    <div class="focus-icon">
+                        <i class="bi bi-brightness-high"></i>
+                    </div>
+
+                    <h3>Positive Change</h3>
+
+                    <p>
+                        We are committed to making a meaningful difference
+                        in society. Through thoughtful initiatives,
+                        continuous efforts, and community participation,
+                        we strive to create lasting positive change
+                        for present and future generations.
+                    </p>
+
+                </article>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= FEATURED PROJECTS ================= -->
+
+<section class="section-pad">
+    <div class="container">
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">OUR INITIATIVES</span>
+                <h2>Featured Projects</h2>
+            </div>
+
+            <a href="{% url 'projects' %}" class="text-link">
+                View All Projects
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card h-100">
+
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}"
+                         alt="{{ project.title }}">
+                    {% else %}
+                    <div class="image-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-copy">
+
+                        {% if project.start_date %}
+                        <small>{{ project.start_date|date:"d M Y" }}</small>
+                        {% endif %}
+
+                        <h5>{{ project.title }}</h5>
+
+                        <p>
+                            {{ project.summary|default:project.description|truncatewords:22 }}
+                        </p>
+
+                        {% if project.slug %}
+                        <a href="{% url 'project_detail' project.slug %}"
+                           class="text-link d-inline-block mt-3">
+                            Explore Project
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    Projects will appear here after they are added from the Admin Panel.
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= RECENT ACTIVITIES ================= -->
+
+<section class="section-pad section-tint">
+    <div class="container">
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">WHAT WE DO</span>
+                <h2>Recent Activities</h2>
+            </div>
+
+            <a href="{% url 'activities' %}" class="text-link">
+                View All Activities
+                <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="row g-4">
+
+            {% for activity in activities %}
+            <div class="col-md-6 col-lg-4">
+
+                <article class="content-card h-100">
+
+                    {% if activity.image %}
+                    <img src="{{ activity.image.url }}"
+                         alt="{{ activity.title }}">
+                    {% else %}
+                    <div class="image-placeholder">
+                        <i class="bi bi-image"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-copy">
+
+                        <small>{{ activity.date|date:"d M Y" }}</small>
+
+                        <h5>{{ activity.title }}</h5>
+
+                        <p>
+                            {{ activity.summary|default:activity.description|truncatewords:22 }}
+                        </p>
+
+                        {% if activity.slug %}
+                        <a href="{% url 'activity_detail' activity.slug %}"
+                           class="text-link d-inline-block mt-3">
+                            Read More
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    Activities will appear here after they are added from the Admin Panel.
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- ================= SUPPORT OUR MISSION ================= -->
+
+<section class="home-final-cta">
+    <div class="container">
+
+        <div class="home-final-cta-inner">
+
+            <span class="eyebrow eyebrow-light">
+                BE PART OF THE CHANGE
+            </span>
+
+            <h2>
+                Together, We Can Build
+                <span>A Brighter Tomorrow.</span>
+            </h2>
+
+            <p>
+                Every helping hand makes a difference.
+                Join us in creating a more caring and supportive community.
+            </p>
+
+            <div class="hero-actions justify-content-center">
+
+                <a href="{% url 'donate' %}" class="btn btn-yellow btn-lg">
+                    Support Our Mission
+                    <i class="bi bi-arrow-up-right"></i>
+                </a>
+
+                <a href="{% url 'contact' %}" class="btn home-cta-outline btn-lg">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
 {% endblock %}

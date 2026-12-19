@@ -1,6 +1,9 @@
 {% extends "organization/base.html" %}
+
 {% block title %}Committee{% endblock %}
+
 {% block content %}
+
 <section class="page-header">
   <div class="container">
     <span class="eyebrow">THE PEOPLE BEHIND OUR WORK</span>
@@ -8,37 +11,115 @@
     <p>Meet the advisors, executive leaders and committee members working together for our community.</p>
   </div>
 </section>
+
 <section class="section-pad">
   <div class="container">
+
+    <!-- ADVISORS -->
     <h2 class="mb-4">Advisor</h2>
+
     <div class="row g-4">
       {% for person in advisors %}
-      <div class="col-6 col-md-4 col-lg-3"><div class="person-card">
-        {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% else %}<div class="person-placeholder"><i class="bi bi-person"></i></div>{% endif %}
-        <div class="p-3"><h5>{{ person.name }}</h5><p>{{ person.designation }}</p><small>{{ person.bio }}</small></div>
-      </div></div>
-      {% empty %}<p class="empty-state">Advisors will appear here.</p>{% endfor %}
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="person-card">
+
+          {% if person.photo %}
+            <img src="{{ person.photo.url }}" alt="{{ person.name }}">
+          {% else %}
+            <div class="person-placeholder">
+              <i class="bi bi-person"></i>
+            </div>
+          {% endif %}
+
+          <div class="p-3">
+            <h5>{{ person.name }}</h5>
+            <p>{{ person.designation }}</p>
+
+            {% if person.bio %}
+              <p class="member-bio">{{ person.bio|linebreaksbr }}</p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+        <p class="empty-state">Advisors will appear here.</p>
+      {% endfor %}
     </div>
 
+
+    <!-- EXECUTIVE MEMBERS -->
     <h2 class="mt-5 mb-4">Executive Member</h2>
+
     <div class="row g-4">
       {% for person in executive_members %}
-      <div class="col-6 col-md-4 col-lg-3"><div class="person-card">
-        {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% else %}<div class="person-placeholder"><i class="bi bi-person"></i></div>{% endif %}
-        <div class="p-3"><h5>{{ person.name }}</h5><p>{{ person.designation }}</p><small>{{ person.bio }}</small></div>
-      </div></div>
-      {% empty %}<p class="empty-state">Executive members will appear here.</p>{% endfor %}
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="person-card">
+
+          {% if person.photo %}
+            <img src="{{ person.photo.url }}" alt="{{ person.name }}">
+          {% else %}
+            <div class="person-placeholder">
+              <i class="bi bi-person"></i>
+            </div>
+          {% endif %}
+
+          <div class="p-3">
+            <h5>{{ person.name }}</h5>
+            <p>{{ person.designation }}</p>
+
+            {% if person.bio %}
+              <p class="member-bio">{{ person.bio|linebreaksbr }}</p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+        <p class="empty-state">Executive members will appear here.</p>
+      {% endfor %}
     </div>
 
+
+    <!-- COMMITTEE MEMBERS -->
     <h2 class="mt-5 mb-4">Committee Member</h2>
+
     <div class="row g-4">
       {% for person in committee_members %}
-      <div class="col-6 col-md-4 col-lg-3"><div class="person-card">
-        {% if person.photo %}<img src="{{ person.photo.url }}" alt="{{ person.name }}">{% else %}<div class="person-placeholder"><i class="bi bi-person"></i></div>{% endif %}
-        <div class="p-3"><h5>{{ person.name }}</h5><p>{{ person.designation }}</p><small>{{ person.bio }}</small></div>
-      </div></div>
-      {% empty %}<p class="empty-state">Committee members will appear here.</p>{% endfor %}
+
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="person-card">
+
+          {% if person.photo %}
+            <img src="{{ person.photo.url }}" alt="{{ person.name }}">
+          {% else %}
+            <div class="person-placeholder">
+              <i class="bi bi-person"></i>
+            </div>
+          {% endif %}
+
+          <div class="p-3">
+            <h5>{{ person.name }}</h5>
+            <p>{{ person.designation }}</p>
+
+            {% if person.bio %}
+              <p class="member-bio">{{ person.bio|linebreaksbr }}</p>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+        <p class="empty-state">Committee members will appear here.</p>
+      {% endfor %}
     </div>
+
   </div>
 </section>
+
 {% endblock %}

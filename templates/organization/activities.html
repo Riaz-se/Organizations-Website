@@ -1,3 +1,7 @@
 {% extends "organization/base.html" %}
+
 {% block title %}Activities{% endblock %}
-{% block content %}{% include "organization/generic_list.html" with heading="Our Activities" intro="Explore the initiatives and community activities of our organization." eyebrow="WHAT WE DO" items=activities %}{% endblock %}
+
+{% block content %}
+    {% include "organization/generic_list.html" with heading="Our Activities" intro="Explore the initiatives and community activities of our organization." eyebrow="WHAT WE DO" items=activities detail_url_name="activity_detail" %}
+{% endblock %}

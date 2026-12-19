@@ -1,10 +1,10 @@
-
 {% extends "organization/base.html" %}
 
 {% block title %}Gallery{% endblock %}
 
 {% block content %}
 
+<!-- GALLERY PAGE HEADER -->
 <section class="page-header">
     <div class="container">
         <span class="eyebrow">PHOTO & VIDEO STORIES</span>
@@ -13,7 +13,9 @@
     </div>
 </section>
 
-<section class="section-pad">
+
+<!-- GALLERY ALBUMS -->
+<section class="section-pad gallery-page">
     <div class="container">
 
         <div class="row g-4">
@@ -21,46 +23,70 @@
             {% for album in albums %}
 
             <div class="col-6 col-md-4 col-lg-3">
+
                 <a href="{% url 'gallery_album_detail' album.slug %}"
                    class="text-decoration-none">
 
-                    <div class="gallery-card h-100">
+                    <div class="gallery-card h-100 reveal-card">
 
+                        <!-- ALBUM COVER -->
                         {% if album.cover.image %}
+
                             <img
                                 src="{{ album.cover.image.url }}"
                                 alt="{{ album.name }}"
-                                class="w-100"
+                                class="w-100 gallery-cover"
                                 style="height:240px; object-fit:cover;"
                             >
+
                         {% else %}
+
                             <div class="image-placeholder">
                                 <i class="bi bi-images"></i>
                             </div>
+
                         {% endif %}
 
+
+                        <!-- ALBUM INFORMATION -->
                         <div class="p-3">
-                            <h5 class="mb-2">{{ album.name }}</h5>
+
+                            <h5 class="mb-2">
+                                {{ album.name }}
+                            </h5>
 
                             <small class="text-muted">
                                 <i class="bi bi-images"></i>
                                 {{ album.count }} Photos
                             </small>
+
                         </div>
 
                     </div>
 
                 </a>
+
             </div>
 
             {% empty %}
 
+            <!-- EMPTY GALLERY -->
             <div class="col-12">
+
                 <div class="empty-state text-center">
+
                     <i class="bi bi-images fs-1"></i>
-                    <h4 class="mt-3">No Albums Available</h4>
-                    <p>Gallery albums will appear here once published.</p>
+
+                    <h4 class="mt-3">
+                        No Albums Available
+                    </h4>
+
+                    <p>
+                        Gallery albums will appear here once published.
+                    </p>
+
                 </div>
+
             </div>
 
             {% endfor %}

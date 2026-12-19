@@ -1,3 +1,207 @@
 {% extends "organization/base.html" %}
-{% block title %}{{ post.title }}{% endblock %}
-{% block content %}<section class="section-pad"><div class="container content-narrow">{% if post.image %}<img class="detail-image mb-4" src="{{ post.image.url }}" alt="{{ post.title }}">{% endif %}<span class="eyebrow">{{ post.published_at|date:"d M Y" }}</span><h1 class="mt-2">{{ post.title }}</h1><p class="lead">{{ post.summary }}</p><div class="article-body">{{ post.body|linebreaks }}</div><a href="{% url 'news' %}" class="text-link">← Back to news</a></div></section>{% endblock %}
+
+{% block title %}{{ post.title }} | News & Updates{% endblock %}
+
+{% block content %}
+
+<section class="section-pad">
+    <div class="container content-narrow">
+
+        <!-- News Image -->
+        {% if post.image %}
+            <img
+                class="detail-image mb-4"
+                src="{{ post.image.url }}"
+                alt="{{ post.title }}"
+            >
+        {% endif %}
+
+        <!-- Published Date & Time -->
+        <div class="news-published-info mb-3">
+
+            <span>
+                <i class="bi bi-calendar3"></i>
+                {{ post.published_at|date:"d F Y" }}
+            </span>
+
+            <span class="ms-3">
+                <i class="bi bi-clock"></i>
+                {{ post.published_at|date:"h:i A" }}
+            </span>
+
+        </div>
+
+        <!-- News Title -->
+        <h1 class="mt-2">{{ post.title }}</h1>
+
+        <!-- News Summary -->
+        {% if post.summary %}
+            <p class="lead mt-3">
+                {{ post.summary }}
+            </p>
+        {% endif %}
+
+        <hr class="my-4">
+
+        <!-- News Article -->
+        <div class="article-body" id="newsDescription">
+            {{ post.body|linebreaks }}
+        </div>
+
+        <!-- Translation Buttons -->
+        <div class="about-translate-control mt-4">
+
+            <button
+                type="button"
+                id="newsTranslateBtn"
+                class="about-translate-btn"
+                onclick="translateNews()"
+            >
+                <i class="bi bi-translate"></i>
+                Translate to Bangla
+            </button>
+
+            <button
+                type="button"
+                id="newsOriginalBtn"
+                class="about-translate-btn"
+                onclick="showOriginalNews()"
+                style="display: none;"
+            >
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Show Original
+            </button>
+
+        </div>
+
+        <!-- External News Link -->
+        {% if post.external_url %}
+            <div class="mt-4">
+                <a
+                    href="{{ post.external_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-dark"
+                >
+                    <i class="bi bi-box-arrow-up-right me-2"></i>
+                    Read Full News
+                </a>
+            </div>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div class="mt-5">
+            <a href="{% url 'news' %}" class="text-link">
+                <i class="bi bi-arrow-left"></i>
+                Back to News
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- News Translation Script -->
+<script>
+
+    let newsOriginalHTML = null;
+    let newsTranslatedText = null;
+
+    window.translateNews = async function () {
+
+        const description = document.getElementById("newsDescription");
+        const translateBtn = document.getElementById("newsTranslateBtn");
+        const originalBtn = document.getElementById("newsOriginalBtn");
+
+        if (!description) return;
+
+        if (newsOriginalHTML === null) {
+            newsOriginalHTML = description.innerHTML;
+        }
+
+        const originalText = description.innerText.trim();
+
+        if (!originalText) return;
+
+        translateBtn.disabled = true;
+
+        translateBtn.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Translating...';
+
+        try {
+
+            if (newsTranslatedText === null) {
+
+                const chunks = [];
+
+                for (let i = 0; i < originalText.length; i += 1500) {
+                    chunks.push(originalText.substring(i, i + 1500));
+                }
+
+                const translatedParts = [];
+
+                for (const chunk of chunks) {
+
+                    const url =
+                        "https://translate.googleapis.com/translate_a/single" +
+                        "?client=gtx&sl=en&tl=bn&dt=t&q=" +
+                        encodeURIComponent(chunk);
+
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error("Translation request failed");
+                    }
+
+                    const data = await response.json();
+
+                    const translated = data[0]
+                        .map(item => item[0])
+                        .join("");
+
+                    translatedParts.push(translated);
+                }
+
+                newsTranslatedText = translatedParts.join("");
+            }
+
+            description.textContent = newsTranslatedText;
+
+            translateBtn.style.display = "none";
+            originalBtn.style.display = "inline-flex";
+
+        } catch (error) {
+
+            alert("Translation failed. Please try again.");
+
+            console.error("News translation error:", error);
+
+            translateBtn.innerHTML =
+                '<i class="bi bi-translate"></i> Translate to Bangla';
+
+        } finally {
+
+            translateBtn.disabled = false;
+
+        }
+    };
+
+
+    window.showOriginalNews = function () {
+
+        const description = document.getElementById("newsDescription");
+        const translateBtn = document.getElementById("newsTranslateBtn");
+        const originalBtn = document.getElementById("newsOriginalBtn");
+
+        if (!description || newsOriginalHTML === null) return;
+
+        description.innerHTML = newsOriginalHTML;
+
+        translateBtn.style.display = "inline-flex";
+        originalBtn.style.display = "none";
+
+    };
+
+</script>
+
+{% endblock %}

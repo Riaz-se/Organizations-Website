@@ -1,4 +1,3 @@
-
 {% extends "organization/base.html" %}
 
 {% block title %}{{ project.title }} | Our Projects{% endblock %}
@@ -33,11 +32,40 @@
                 {% endif %}
 
                 <div class="mt-4">
+
                     <h2 class="mb-3">About This Project</h2>
 
-                    <div class="project-description">
+                    <!-- Project Description -->
+                    <div class="project-description" id="projectDescription">
                         {{ project.description|linebreaks }}
                     </div>
+
+                    <!-- Translation Controls -->
+                    <div class="about-translate-control mt-4">
+
+                        <button
+                            type="button"
+                            id="projectTranslateBtn"
+                            class="about-translate-btn"
+                            onclick="translateProject()"
+                        >
+                            <i class="bi bi-translate"></i>
+                            Translate to Bangla
+                        </button>
+
+                        <button
+                            type="button"
+                            id="projectOriginalBtn"
+                            class="about-translate-btn"
+                            onclick="showOriginalProject()"
+                            style="display: none;"
+                        >
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            Show Original
+                        </button>
+
+                    </div>
+
                 </div>
 
                 <a href="{% url 'projects' %}" class="text-link mt-4 d-inline-block">
@@ -96,5 +124,101 @@
 
     </div>
 </section>
+<script>
+    let projectOriginalHTML = null;
+    let projectTranslatedText = null;
+
+    window.translateProject = async function () {
+
+        const description = document.getElementById("projectDescription");
+        const translateBtn = document.getElementById("projectTranslateBtn");
+        const originalBtn = document.getElementById("projectOriginalBtn");
+
+        if (!description) return;
+
+        if (projectOriginalHTML === null) {
+            projectOriginalHTML = description.innerHTML;
+        }
+
+        const originalText = description.innerText.trim();
+
+        if (!originalText) return;
+
+        translateBtn.disabled = true;
+        translateBtn.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Translating...';
+
+        try {
+
+            if (projectTranslatedText === null) {
+
+                const chunks = [];
+                for (let i = 0; i < originalText.length; i += 1500) {
+                    chunks.push(originalText.substring(i, i + 1500));
+                }
+
+                let translatedParts = [];
+
+                for (const chunk of chunks) {
+
+                    const url =
+                        "https://translate.googleapis.com/translate_a/single" +
+                        "?client=gtx&sl=en&tl=bn&dt=t&q=" +
+                        encodeURIComponent(chunk);
+
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error("Translation request failed");
+                    }
+
+                    const data = await response.json();
+
+                    const translated = data[0]
+                        .map(item => item[0])
+                        .join("");
+
+                    translatedParts.push(translated);
+                }
+
+                projectTranslatedText = translatedParts.join("");
+            }
+
+            description.textContent = projectTranslatedText;
+
+            translateBtn.style.display = "none";
+            originalBtn.style.display = "inline-flex";
+
+        } catch (error) {
+
+            alert("Translation failed. Please try again.");
+
+            console.error("Project translation error:", error);
+
+            translateBtn.innerHTML =
+                '<i class="bi bi-translate"></i> Translate to Bangla';
+
+        } finally {
+
+            translateBtn.disabled = false;
+
+        }
+    };
+
+
+    window.showOriginalProject = function () {
+
+        const description = document.getElementById("projectDescription");
+        const translateBtn = document.getElementById("projectTranslateBtn");
+        const originalBtn = document.getElementById("projectOriginalBtn");
+
+        if (!description || projectOriginalHTML === null) return;
+
+        description.innerHTML = projectOriginalHTML;
+
+        translateBtn.style.display = "inline-flex";
+        originalBtn.style.display = "none";
+    };
+</script>
 
 {% endblock %}

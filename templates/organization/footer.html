@@ -1,14 +1,12 @@
-
 {% load static %}
-
-<!-- Main Footer -->
 
 <footer class="main-footer">
     <div class="container footer-main">
-        <div class="row g-5">
+        <div class="row">
 
-            <!-- Column 1: Logo and Description -->
-            <div class="col-lg-4 col-md-6">
+            <!-- Column 1: Organization -->
+            <div class="footer-organization">
+
                 <div class="footer-brand">
                     <a href="{% url 'home' %}" class="footer-logo">
                         {% if site_settings.logo %}
@@ -25,66 +23,123 @@
 
                 <div class="footer-social">
                     <h5>Follow Us</h5>
+
                     <div class="footer-social-links">
+
                         {% if site_settings.facebook_url %}
-                        <a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener noreferrer">
+                        <a href="{{ site_settings.facebook_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Facebook">
                             <i class="bi bi-facebook"></i>
                         </a>
                         {% endif %}
 
                         {% if site_settings.youtube_url %}
-                        <a href="{{ site_settings.youtube_url }}" target="_blank" rel="noopener noreferrer">
+                        <a href="{{ site_settings.youtube_url }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="YouTube">
                             <i class="bi bi-youtube"></i>
                         </a>
                         {% endif %}
+
                     </div>
                 </div>
+
             </div>
+
 
             <!-- Column 2: Quick Links -->
-            <div class="col-lg-3 col-md-6">
-                <div class="footer-links">
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="{% url 'home' %}">Home</a></li>
-                        <li><a href="{% url 'about' %}">About Us</a></li>
-                        <li><a href="{% url 'activities' %}">Activities</a></li>
-                        <li><a href="{% url 'projects' %}">Projects</a></li>
-                        <li><a href="{% url 'committee' %}">Committee</a></li>
-                    </ul>
-                </div>
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'activities' %}">Activities</a></li>
+                    <li><a href="{% url 'projects' %}">Projects</a></li>
+                    <li><a href="{% url 'committee' %}">Committee</a></li>
+                </ul>
+
             </div>
 
-            <!-- Column 3: Contact Information -->
-            <div class="col-lg-5 col-md-12">
-                <div class="footer-contact">
-                    <h4>Contact Information</h4>
 
-                    <div class="footer-contact-item">
-                        <i class="bi bi-telephone"></i>
-                        <a href="tel:+8801865363843">01865-363843</a>
-                    </div>
+            <!-- Column 3: Get Involved -->
+            <div class="footer-involved">
 
-                    <div class="footer-contact-item">
-                        <i class="bi bi-envelope"></i>
-                        <a href="mailto:info.alokitupombaish@gmail.com">
-                            info.alokitupombaish@gmail.com
-                        </a>
-                    </div>
+                <h4>Get Involved</h4>
 
-                    <div class="footer-contact-item">
-                        <i class="bi bi-geo-alt"></i>
-                        <p>Pombaish, Adda Bazar, Barura, Cumilla-3560</p>
-                    </div>
+                <ul>
+                    <li><a href="{% url 'donate' %}">Make a Donation</a></li>
+                    <li><a href="{% url 'contact' %}">Contact Us</a></li>
+                    <li><a href="{% url 'news' %}">News & Updates</a></li>
+                    <li><a href="{% url 'gallery' %}">Photo Gallery</a></li>
+                </ul>
+
+                <div class="footer-involved-note">
+                    <i class="bi bi-heart-fill"></i>
+                    <p>
+                        Your support can make a meaningful difference
+                        in someone's life.
+                    </p>
                 </div>
+
+            </div>
+
+
+            <!-- Column 4: Contact Information -->
+            <div class="footer-contact">
+
+                <h4>Contact Information</h4>
+
+                <div class="footer-contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <a href="tel:+8801865363843">
+                        01865-363843
+                    </a>
+                </div>
+
+                <div class="footer-contact-item">
+                    <i class="bi bi-envelope"></i>
+                    <a href="mailto:info.alokitupombaish@gmail.com">
+                        info.alokitupombaish@gmail.com
+                    </a>
+                </div>
+
+                <div class="footer-contact-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <p>
+                        Pombaish, Adda Bazar, Barura,
+                        Cumilla-3560
+                    </p>
+                </div>
+
             </div>
 
         </div>
     </div>
 
-    <div class="container footer-bottom">
-        <p>© {% now "Y" %} Alokito Pombaish Social Organization. All rights reserved.</p>
-        <p class="footer-bottom-tagline">Community · Compassion · Change</p>
-    </div>
-</footer>
 
+    <!-- Footer Bottom -->
+    <div class="container footer-bottom">
+
+        <p>
+            © {% now "Y" %} Alokito Pombaish Social Organization.
+            All rights reserved.
+        </p>
+
+        <p class="footer-bottom-tagline">
+            Community · Compassion · Change
+        </p>
+
+    </div>
+<!-- Developer Credit -->
+<div class="developer-credit">
+    <p>
+        Designed & Developed by
+        <span>Hasan Mahadi Riaz</span>
+    </p>
+</div>
+</footer>

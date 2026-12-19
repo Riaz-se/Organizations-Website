@@ -3,29 +3,53 @@ from django.contrib import messages
 from django.http import HttpResponse
 from django.views.decorators.http import require_http_methods
 from django.db.models import Sum
-from .models import SiteSettings, Activity, Project, GalleryItem, CommitteeMember, NewsPost, Donation
+from .models import SiteSettings, Activity, Project, GalleryItem, CommitteeMember, NewsPost, Donation, HeroSlide
 from .forms import DonationForm, ContactForm
 from django.utils.text import slugify
 from django.http import Http404
 
 def home(request):
     context = {
-        "activities": Activity.objects.filter(is_published=True)[:3],
-        "projects": Project.objects.filter(is_published=True)[:3],
-        "gallery_items": GalleryItem.objects.filter(is_published=True)[:6],
-        "news_posts": NewsPost.objects.filter(is_published=True)[:3],
-        "verified_total": Donation.objects.filter(status="verified").aggregate(total=Sum("amount"))["total"] or 0,
+        "activities": Activity.objects.filter(
+            is_published=True
+        )[:3],
+
+        "projects": Project.objects.filter(
+            is_published=True
+        )[:3],
+
+        "hero_slides": HeroSlide.objects.filter(
+            is_published=True
+        ).order_by("display_order", "id"),
     }
-    return render(request, "organization/home.html", context)
+
+    return render(
+        request,
+        "organization/home.html",
+        context
+    )
 
 def about(request):
     return render(request, "organization/about.html")
 
 def activities(request):
     return render(request, "organization/activities.html", {"activities": Activity.objects.filter(is_published=True)})
+def activity_detail(request, slug):
+    activity = get_object_or_404(
+        Activity,
+        slug=slug,
+        is_published=True
+    )
+
+    return render(
+        request,
+        "organization/activity_detail.html",
+        {"activity": activity}
+    )
 
 def projects(request):
     return render(request, "organization/projects.html", {"projects": Project.objects.filter(is_published=True)})
+
 def project_detail(request, slug):
     project = get_object_or_404(
         Project,
@@ -38,7 +62,6 @@ def project_detail(request, slug):
         "organization/project_detail.html",
         {"project": project}
     )
-
 
 def gallery(request):
     gallery_items = GalleryItem.objects.filter(
@@ -61,15 +84,25 @@ def gallery(request):
                 "slug": album_slug,
                 "cover": item,
                 "count": 0,
+                "album_date": item.date,
             }
 
         albums[album_slug]["count"] += 1
+
+    sorted_albums = sorted(
+        albums.values(),
+        key=lambda album: (
+            album["album_date"] is not None,
+            album["album_date"]
+        ),
+        reverse=True
+    )
 
     return render(
         request,
         "organization/gallery.html",
         {
-            "albums": list(albums.values())
+            "albums": sorted_albums
         }
     )
 
@@ -79,7 +112,7 @@ def gallery_album_detail(request, album_slug):
         is_published=True,
         media_type="photo",
         image__isnull=False
-    ).exclude(album="").order_by("id")
+    ).exclude(album="")
 
     album_name = None
 
@@ -96,7 +129,7 @@ def gallery_album_detail(request, album_slug):
 
     items = gallery_items.filter(
         album=album_name
-    ).order_by("id")
+    ).order_by("-date", "-id")
 
     return render(
         request,
@@ -104,15 +137,27 @@ def gallery_album_detail(request, album_slug):
         {
             "album_name": album_name,
             "items": items,
+            "album_date": items.first().date if items.exists() else None,
         }
     )
 
 
 def committee(request):
     return render(request, "organization/committee.html", {
-        "advisors": CommitteeMember.objects.filter(is_published=True, group="advisor"),
-        "executive_members": CommitteeMember.objects.filter(is_published=True, group="executive"),
-        "committee_members": CommitteeMember.objects.filter(is_published=True, group="committee"),
+        "advisors": CommitteeMember.objects.filter(
+            is_published=True,
+            group="advisor"
+        ).order_by("id"),
+
+        "executive_members": CommitteeMember.objects.filter(
+            is_published=True,
+            group="executive"
+        ).order_by("id"),
+
+        "committee_members": CommitteeMember.objects.filter(
+            is_published=True,
+            group="committee"
+        ).order_by("id"),
     })
 
 def news(request):

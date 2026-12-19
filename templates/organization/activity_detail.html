@@ -1,0 +1,201 @@
+
+{% extends "organization/base.html" %}
+
+{% block title %}{{ activity.title }} | Activities{% endblock %}
+
+{% block content %}
+
+<!-- Page Header -->
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">OUR ACTIVITIES</span>
+        <h1>{{ activity.title }}</h1>
+        <p>Discover how we are making a positive difference in our community.</p>
+    </div>
+</section>
+
+<!-- Activity Details -->
+<section class="section-pad">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <article class="activity-detail">
+
+                    <!-- Activity Image -->
+                    {% if activity.image %}
+                    <div class="activity-detail-image mb-4">
+                        <img
+                            src="{{ activity.image.url }}"
+                            alt="{{ activity.title }}"
+                            class="img-fluid w-100"
+                        >
+                    </div>
+                    {% endif %}
+
+                    <!-- Activity Meta -->
+                    <div class="activity-meta mb-3">
+                        <span>
+                            <i class="bi bi-calendar3"></i>
+                            {{ activity.date|date:"d F Y" }}
+                        </span>
+                    </div>
+
+                    <!-- Activity Title -->
+                    <h2 class="mb-3">{{ activity.title }}</h2>
+
+                    <!-- Summary -->
+                    {% if activity.summary %}
+                    <div class="activity-summary mb-4">
+                        {{ activity.summary }}
+                    </div>
+                    {% endif %}
+
+                    <!-- Full Description -->
+                   <div class="activity-description" id="activityDescription">
+    {{ activity.description|linebreaks }}
+</div>
+
+<!-- Translation Buttons -->
+<div class="about-translate-control mt-4">
+
+    <button
+        type="button"
+        id="activityTranslateBtn"
+        class="about-translate-btn"
+        onclick="translateActivity()">
+        <i class="bi bi-translate"></i>
+        Translate to Bangla
+    </button>
+
+    <button
+        type="button"
+        id="activityOriginalBtn"
+        class="about-translate-btn"
+        onclick="showOriginalActivity()"
+        style="display:none;">
+        <i class="bi bi-arrow-counterclockwise"></i>
+        Show Original
+    </button>
+
+</div>
+</div>
+
+                    <!-- Back Button -->
+                    <div class="mt-5">
+                        <a href="{% url 'activities' %}" class="btn btn-outline-success">
+                            <i class="bi bi-arrow-left"></i>
+                            Back to Activities
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<script>
+let activityOriginalHTML = "";
+let activityTranslatedText = "";
+
+window.translateActivity = async function () {
+
+    const content = document.getElementById("activityDescription");
+    const translateBtn = document.getElementById("activityTranslateBtn");
+    const originalBtn = document.getElementById("activityOriginalBtn");
+
+    if (!content) {
+        alert("Article content not found!");
+        return;
+    }
+
+    if (!activityOriginalHTML) {
+        activityOriginalHTML = content.innerHTML;
+    }
+
+    const originalText = content.innerText.trim();
+
+    translateBtn.disabled = true;
+    translateBtn.innerHTML = "Translating... Please wait";
+
+    try {
+
+        if (!activityTranslatedText) {
+
+            // Long article ke choto choto part e vag kora
+            const chunks = [];
+            const chunkSize = 1500;
+
+            for (let i = 0; i < originalText.length; i += chunkSize) {
+                chunks.push(originalText.substring(i, i + chunkSize));
+            }
+
+            const translatedParts = [];
+
+            for (const chunk of chunks) {
+
+                const url =
+                    "https://translate.googleapis.com/translate_a/single" +
+                    "?client=gtx&sl=en&tl=bn&dt=t&q=" +
+                    encodeURIComponent(chunk);
+
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error("Google Translation request failed");
+                }
+
+                const data = await response.json();
+
+                translatedParts.push(
+                    data[0].map(item => item[0]).join("")
+                );
+            }
+
+            activityTranslatedText = translatedParts.join("");
+        }
+
+        content.textContent = activityTranslatedText;
+
+        translateBtn.style.display = "none";
+        originalBtn.style.display = "inline-block";
+
+    } catch (error) {
+
+        console.error("Translation Error:", error);
+
+        alert("Translation failed: " + error.message);
+
+        translateBtn.innerHTML =
+            '<i class="bi bi-translate"></i> Translate to Bangla';
+
+    } finally {
+
+        translateBtn.disabled = false;
+
+    }
+};
+
+
+window.showOriginalActivity = function () {
+
+    const content = document.getElementById("activityDescription");
+    const translateBtn = document.getElementById("activityTranslateBtn");
+    const originalBtn = document.getElementById("activityOriginalBtn");
+
+    content.innerHTML = activityOriginalHTML;
+
+    originalBtn.style.display = "none";
+    translateBtn.style.display = "inline-block";
+
+    translateBtn.innerHTML =
+        '<i class="bi bi-translate"></i> Translate to Bangla';
+
+};
+</script>
+
+{% endblock %}

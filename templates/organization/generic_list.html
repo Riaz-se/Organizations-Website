@@ -1,2 +1,117 @@
-<section class="page-header"><div class="container"><span class="eyebrow">{{ eyebrow|default:"ALOKITO POMBAISH" }}</span><h1>{{ heading }}</h1><p>{{ intro }}</p></div></section>
-<section class="section-pad"><div class="container"><div class="row g-4">{% for item in items %}<div class="col-md-6 col-lg-4"><article class="content-card">{% if item.image %}<img src="{{ item.image.url }}" alt="{{ item.title }}">{% elif item.photo %}<img src="{{ item.photo.url }}" alt="{{ item.name }}">{% else %}<div class="image-placeholder"><i class="bi bi-image"></i></div>{% endif %}<div class="card-copy">{% if item.date %}<small class="text-muted">{{ item.date|date:"d M Y" }}</small>{% endif %}{% if item.status %}<span class="status-pill">{{ item.get_status_display }}</span>{% endif %}<h5 class="mt-2">{{ item.title|default:item.name }}</h5><p>{{ item.summary|default:item.description|default:item.bio|truncatewords:30 }}</p>{% if item.video_url %}<a href="{{ item.video_url }}" target="_blank" rel="noopener" class="text-link">Watch video <i class="bi bi-play-circle"></i></a>{% endif %}</div></article></div>{% empty %}<div class="col-12"><div class="empty-state">Content will appear here after it is added from the Admin Panel.</div></div>{% endfor %}</div></div></section>
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">{{ eyebrow|default:"ALOKITO POMBAISH" }}</span>
+        <h1>{{ heading }}</h1>
+        <p>{{ intro }}</p>
+    </div>
+</section>
+
+<section class="section-pad">
+    <div class="container">
+        <div class="row g-4">
+
+            {% for item in items %}
+            <div class="col-md-6 col-lg-4">
+                <article class="content-card h-100">
+
+                    {% if item.slug and detail_url_name %}
+                        <a href="{% url detail_url_name item.slug %}"
+                           class="text-decoration-none">
+                    {% endif %}
+
+                    {% if item.image %}
+                        <img
+                            src="{{ item.image.url }}"
+                            alt="{{ item.title|default:'Organization image' }}"
+                            class="content-card-image"
+                        >
+                    {% else %}
+                        <div class="image-placeholder">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    {% endif %}
+
+                    {% if item.slug and detail_url_name %}
+                        </a>
+                    {% endif %}
+
+                    <div class="card-copy">
+
+                        {% if item.published_at %}
+                            <small class="text-muted d-block mb-2">
+                                <i class="bi bi-calendar3"></i>
+                                {{ item.published_at|date:"d M Y" }}
+
+                                <span class="ms-2">
+                                    <i class="bi bi-clock"></i>
+                                    {{ item.published_at|date:"h:i A" }}
+                                </span>
+                            </small>
+
+                        {% elif item.date %}
+                            <small class="text-muted d-block mb-2">
+                                <i class="bi bi-calendar3"></i>
+                                {{ item.date|date:"d M Y" }}
+                            </small>
+                        {% endif %}
+
+                        {% if item.get_status_display %}
+                            <span class="status-pill">
+                                {{ item.get_status_display }}
+                            </span>
+                        {% endif %}
+
+                        <h5 class="mt-2">
+                            {% if item.slug and detail_url_name %}
+                                <a href="{% url detail_url_name item.slug %}"
+                                   class="text-decoration-none">
+                                    {{ item.title|default:"" }}
+                                </a>
+                            {% else %}
+                                {{ item.title|default:"" }}
+                            {% endif %}
+                        </h5>
+
+                        <p>
+                            {% if item.summary %}
+                                {{ item.summary|truncatewords:30 }}
+                            {% elif item.description %}
+                                {{ item.description|truncatewords:30 }}
+                            {% elif item.body %}
+                                {{ item.body|truncatewords:30 }}
+                            {% endif %}
+                        </p>
+
+                        {% if item.video_url %}
+                            <a href="{{ item.video_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="text-link">
+                                Watch video
+                                <i class="bi bi-play-circle"></i>
+                            </a>
+                        {% endif %}
+
+                        {% if item.slug and detail_url_name %}
+                            <a href="{% url detail_url_name item.slug %}"
+                               class="text-link d-inline-block mt-2">
+                                Read More
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </article>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    Content will appear here after it is added from the Admin Panel.
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</section>

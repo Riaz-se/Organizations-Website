@@ -4,18 +4,38 @@
 
 {% block content %}
 
+<!-- Album Header -->
 <section class="page-header">
     <div class="container">
+
         <span class="eyebrow">OUR MEMORIES</span>
+
         <h1>{{ album_name }}</h1>
-        <p>{{ items.count }} Photos in this Album</p>
+
+        <p>
+            {% if items %}
+                {{ items.count }} Photos in this Album
+
+                {% if album_date %}
+                    <span class="mx-2">·</span>
+                    {{ album_date|date:"d F Y" }}
+                {% endif %}
+
+            {% else %}
+                No Photos in this Album
+            {% endif %}
+        </p>
 
         <a href="{% url 'gallery' %}" class="btn btn-outline-dark mt-3">
-            <i class="bi bi-arrow-left"></i> Back to Gallery
+            <i class="bi bi-arrow-left"></i>
+            Back to Gallery
         </a>
+
     </div>
 </section>
 
+
+<!-- Album Photos -->
 <section class="section-pad">
     <div class="container">
 
@@ -24,25 +44,25 @@
             {% for item in items %}
 
             <div class="col-6 col-md-4 col-lg-3">
+
                 <div class="gallery-card h-100">
 
-                    <a href="{{ item.image.url }}" target="_blank">
+                    <a href="{{ item.image.url }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="View {{ item.title }}">
+
                         <img
                             src="{{ item.image.url }}"
                             alt="{{ item.title }}"
                             class="w-100"
                             style="height:240px; object-fit:cover;"
                         >
+
                     </a>
 
-                    <div class="p-3">
-                        <h6>{{ item.title }}</h6>
-                        <small class="text-muted">
-                            {{ item.date|date:"d M Y" }}
-                        </small>
-                    </div>
-
                 </div>
+
             </div>
 
             {% empty %}

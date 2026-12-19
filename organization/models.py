@@ -30,6 +30,34 @@ class SiteSettings(models.Model):
         verbose_name = "Website settings"
         verbose_name_plural = "Website settings"
 
+class HeroSlide(models.Model):
+    title = models.CharField(
+        max_length=150,
+        blank=True,
+        help_text="Optional image title"
+    )
+
+    image = models.ImageField(
+        upload_to="hero/",
+    )
+
+    display_order = models.PositiveIntegerField(
+        default=0,
+        help_text="Lower number appears first"
+    )
+
+    is_published = models.BooleanField(default=True)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title or f"Hero Slide {self.id}"
+
+    class Meta:
+        ordering = ["display_order", "id"]
+        verbose_name = "Hero Slide"
+        verbose_name_plural = "Hero Slides"        
+
 class Activity(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
@@ -91,8 +119,21 @@ class GalleryItem(models.Model):
         help_text="Enter an album name. Use the same name for photos belonging to the same album."
     )
 
-    title = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
+    album_date = models.DateField(
+        null=True,
+        blank=True,
+        help_text="Enter the album date. Use the same date for all photos in the same album."
+    )
+
+    title = models.CharField(
+        max_length=200,
+        blank=True,
+        default=""
+    )
+
+    description = models.TextField(
+        blank=True
+    )
 
     media_type = models.CharField(
         max_length=10,
@@ -117,8 +158,14 @@ class GalleryItem(models.Model):
         default="General"
     )
 
-    date = models.DateField(default=timezone.now)
-    is_published = models.BooleanField(default=True)
+    date = models.DateField(
+        default=timezone.now,
+        help_text="Date of the individual photo or video."
+    )
+
+    is_published = models.BooleanField(
+        default=True
+    )
 
     def __str__(self):
         if self.album:
@@ -131,14 +178,26 @@ class GalleryItem(models.Model):
         verbose_name_plural = "Gallery Items"
 
 
-
 class CommitteeMember(models.Model):
-    GROUP_CHOICES = [("advisor", "Advisor"), ("executive", "Executive Member"), ("committee", "Committee Member")]
+    GROUP_CHOICES = [
+        ("advisor", "Advisor"),
+        ("executive", "Executive Member"),
+        ("committee", "Committee Member"),
+    ]
+
     name = models.CharField(max_length=150)
     designation = models.CharField(max_length=150)
-    group = models.CharField(max_length=20, choices=GROUP_CHOICES, default="executive")
+    group = models.CharField(
+        max_length=20,
+        choices=GROUP_CHOICES,
+        default="executive"
+    )
     bio = models.TextField(blank=True)
-    photo = models.ImageField(upload_to="committee/", blank=True, null=True)
+    photo = models.ImageField(
+        upload_to="committee/",
+        blank=True,
+        null=True
+    )
     display_order = models.PositiveIntegerField(default=0)
     is_published = models.BooleanField(default=True)
 
@@ -146,7 +205,7 @@ class CommitteeMember(models.Model):
         return f"{self.name} - {self.designation}"
 
     class Meta:
-        ordering = ["group", "display_order", "name"]
+        ordering = ["id"]
 
 class NewsPost(models.Model):
     title = models.CharField(max_length=220)
@@ -154,6 +213,13 @@ class NewsPost(models.Model):
     summary = models.CharField(max_length=300, blank=True)
     body = models.TextField(blank=True)
     image = models.ImageField(upload_to="news/", blank=True, null=True)
+
+    external_url = models.URLField(
+        blank=True,
+        verbose_name="External News Link",
+        help_text="Paste the original news article URL (optional)."
+    )
+
     published_at = models.DateTimeField(default=timezone.now)
     is_published = models.BooleanField(default=True)
 
@@ -210,3 +276,4 @@ class ContactMessage(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
